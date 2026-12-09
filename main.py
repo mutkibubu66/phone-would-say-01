@@ -13,9 +13,12 @@ import os
 import stat
 
 # The entry: one line, in the phone's own voice.
+# Revision pass (2026-12-09): tightened the opener from "I have ..." to a
+# deadpan state report, and sharpened the ending to "dies with me" so the
+# punchline echoes the death in the same breath.
 LINE = (
-    "I have 47 tabs open, 2% battery, and 3,000 photos of food "
-    "- if I die now, your whole personality goes with me."
+    "47 tabs, 2% battery, 3,000 photos of food "
+    "— if I die right now, your whole personality dies with me."
 )
 
 MAX_CHARS = 199
@@ -48,7 +51,7 @@ def _output_dir() -> str:
 def main() -> None:
     # Internal gate: the entry must be exactly one non-empty line,
     # no longer than the competition's 199-character limit.
-    # (The line below is 110 characters, well inside the limit.)
+    # (The line below is 100 characters, well inside the limit.)
     assert isinstance(LINE, str) and LINE, "line must be a non-empty string"
     assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
     assert len(LINE) <= MAX_CHARS, (
